@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Buscador Demo - WebFlow</title>
+</head>
+<body>
+  <h1>Buscador Local para WebFlow</h1>
+
+  <input type="text" id="campo-busqueda" placeholder="Escribí qué buscar...">
+  <button id="boton-buscar" onclick="buscar()">Buscar</button>
+
+  <div id="resultado">Todavía no se realizó ninguna búsqueda.</div>
+
+  <br>
+  <label for="campo-resumen">Resumen generado:</label>
+  <input type="text" id="campo-resumen">
+
+  <script>
+    const baseConocimiento = {
+      "boca juniors": "Club Atlético Boca Juniors fue fundado el 3 de abril de 1905 en el barrio de La Boca, Buenos Aires. Juega de local en La Bombonera y es uno de los clubes más ganadores de Argentina y Sudamérica.",
+      "python": "Python es un lenguaje de programación de alto nivel, interpretado y multiparadigma, muy usado en ciencia de datos, automatización web y desarrollo de compiladores educativos.",
+      "ply": "PLY (Python Lex-Yacc) es una implementación en Python de las herramientas lex y yacc para construir analizadores léxicos y sintácticos LALR(1).",
+      "ollama": "Ollama permite ejecutar modelos de lenguaje grandes de forma local en la computadora del usuario, sin enviar datos a servidores externos."
+    };
+
+    function buscar() {
+      const texto = document.getElementById("campo-busqueda").value.trim().toLowerCase();
+      const salida = document.getElementById("resultado");
+
+      if (baseConocimiento[texto]) {
+        salida.textContent = baseConocimiento[texto];
+      } else {
+        salida.textContent = "Sin resultados para '" + texto + "'.";
+      }
+    }
+  </script>
+</body>
+</html>
